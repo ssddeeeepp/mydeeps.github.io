@@ -535,8 +535,40 @@
   // Paint the full upgraded luxury Christmas scene onto the offscreen pixel grid
   function renderVirtualScene(t) {
     octx.clearRect(0, 0, GRID_W, GRID_H);
-    octx.fillStyle = '#07050c';
-    octx.fillRect(0, 0, GRID_W, GRID_H);
+
+    // Warm candlelit living-room wall backdrop
+    const wallGrad = octx.createLinearGradient(0, 0, 0, 72);
+    wallGrad.addColorStop(0, '#1e1424');
+    wallGrad.addColorStop(0.55, '#2b1b26');
+    wallGrad.addColorStop(1, '#3a2224');
+    octx.fillStyle = wallGrad;
+    octx.fillRect(0, 0, GRID_W, 72);
+
+    // Subtle warm wainscoting / wood wall paneling
+    octx.fillStyle = 'rgba(110, 62, 48, 0.35)';
+    octx.fillRect(0, 56, GRID_W, 16);
+    octx.strokeStyle = 'rgba(185, 118, 76, 0.38)';
+    octx.lineWidth = 1.0;
+    octx.beginPath();
+    octx.moveTo(0, 56);
+    octx.lineTo(GRID_W, 56);
+    octx.stroke();
+
+    // Soft warm amber light radiating across the room wall
+    const wallWarm = octx.createRadialGradient(84, 42, 8, 84, 46, 72);
+    wallWarm.addColorStop(0, 'rgba(255, 198, 112, 0.24)');
+    wallWarm.addColorStop(0.55, 'rgba(235, 130, 88, 0.12)');
+    wallWarm.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    octx.fillStyle = wallWarm;
+    octx.fillRect(0, 0, GRID_W, 72);
+
+    // Cozy candlelit wooden floor base
+    const woodGrad = octx.createLinearGradient(0, 70, 0, GRID_H);
+    woodGrad.addColorStop(0, '#5a3228');
+    woodGrad.addColorStop(0.45, '#42241f');
+    woodGrad.addColorStop(1, '#221315');
+    octx.fillStyle = woodGrad;
+    octx.fillRect(0, 70, GRID_W, GRID_H - 70);
 
     // 1. Cozy Window Frame (left-center)
     octx.fillStyle = '#472227';
@@ -903,7 +935,15 @@
       revealProgress = Math.min(1, revealProgress + dt * 0.44);
     }
 
-    ctx.fillStyle = '#040308';
+    // Warm candlelit midnight-amber room backdrop
+    const roomBg = ctx.createRadialGradient(
+      width * 0.52, height * 0.52, Math.min(width, height) * 0.06,
+      width * 0.5, height * 0.5, Math.max(width, height) * 0.78
+    );
+    roomBg.addColorStop(0, '#321e2e');
+    roomBg.addColorStop(0.45, '#1d1222');
+    roomBg.addColorStop(1, '#0b0711');
+    ctx.fillStyle = roomBg;
     ctx.fillRect(0, 0, width, height);
 
     // 1. Soft drifting ambient golden/rose bokeh depth orbs
@@ -914,7 +954,7 @@
       const bg = ctx.createRadialGradient(bx, by, 1, bx, by, b.r);
       bg.addColorStop(0, b.color);
       bg.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = 0.055 + 0.025 * Math.sin(t * 1.1 + b.phase);
+      ctx.globalAlpha = 0.09 + 0.04 * Math.sin(t * 1.1 + b.phase);
       ctx.fillStyle = bg;
       ctx.beginPath();
       ctx.arc(bx, by, b.r, 0, Math.PI * 2);
