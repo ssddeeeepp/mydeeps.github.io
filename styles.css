@@ -227,6 +227,8 @@ body.revealed .frame-ornament {
 
 /* Minimal Replay Control */
 .controls {
+  display: flex;
+  gap: 8px;
   position: fixed;
   bottom: clamp(18px, 3vh, 30px);
   right: clamp(18px, 2.8vw, 34px);

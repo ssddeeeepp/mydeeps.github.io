@@ -46,8 +46,11 @@
     <p class="love-line">by someone with a lot of love</p>
   </footer>
 
-  <!-- Minimal floating replay control (music removed) -->
+  <!-- Minimal floating replay control and music toggle -->
   <nav class="controls" aria-label="Scene controls">
+    <button id="musicBtn" class="control-btn" type="button" aria-pressed="false" title="Music on or off">
+      <span>Music off</span>
+    </button>
     <button id="replayBtn" class="control-btn" type="button" aria-label="Replay reveal animation" title="Replay animation">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="1 4 1 10 7 10"></polyline>
@@ -73,5 +76,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>
