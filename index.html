@@ -4,25 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Merry Christmas, Ioana ✨</title>
-  <meta name="description" content="A cozy glowing Christmas greeting for Ioana with animated cute cats, twinkling stars, falling snow, and soft holiday music — by someone with a lot of love.">
-  <meta name="theme-color" content="#05040a">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305040a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='40' fill='%23ffe599'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="A warm, luminous animated Christmas greeting for Ioana with glowing stars, festive gifts, fairy lights, and two cute cats — by someone with a lot of love.">
+  <meta name="theme-color" content="#040308">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040308'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='40' fill='%23ffe599'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Fullscreen animated ASCII / matrix Christmas scene -->
-  <canvas id="sceneCanvas" aria-label="Animated Christmas scene with glowing stars, a snowy window, a Christmas tree, and two cute cats wrapped in fairy lights"></canvas>
+  <!-- Fullscreen animated ASCII / cross-stitch Christmas scene -->
+  <canvas id="sceneCanvas" aria-label="Animated Christmas scene with glowing fairy lights, snowy window, candle, festive wreath, decorated Christmas tree, stacked wrapped gifts, and two cute cats"></canvas>
 
   <!-- Subtle atmospheric vignette -->
   <div class="vignette" aria-hidden="true"></div>
 
+  <!-- Refined editorial corner frames (visible on 2nd page) -->
+  <div class="frame-ornament frame-tl" aria-hidden="true"></div>
+  <div class="frame-ornament frame-tr" aria-hidden="true"></div>
+  <div class="frame-ornament frame-bl" aria-hidden="true"></div>
+  <div class="frame-ornament frame-br" aria-hidden="true"></div>
+
   <!-- Top greeting header -->
   <header class="greeting-header" id="greetingHeader">
+    <p class="header-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span>Season’s Greetings</span>
+      <span class="eyebrow-line"></span>
+    </p>
     <h1 class="title">Merry Christmas, <span class="name-glow">Ioana</span></h1>
     <p class="subtitle">May your night glow with warmth, wonder, and quiet joy</p>
   </header>
@@ -35,38 +46,25 @@
     <p class="love-line">by someone with a lot of love</p>
   </footer>
 
-  <!-- Minimal floating controls -->
+  <!-- Minimal floating replay control (music removed) -->
   <nav class="controls" aria-label="Scene controls">
-    <button id="musicToggle" class="control-btn" type="button" aria-label="Toggle Christmas music" title="Play or pause soft Christmas music">
-      <span class="eq-bars" aria-hidden="true">
-        <i></i><i></i><i></i>
-      </span>
-      <span id="musicLabel">Music Off</span>
-    </button>
-    <button id="nextTrackBtn" class="control-btn icon-only" type="button" aria-label="Next song" title="Next Christmas melody">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="5 4 15 12 5 20 5 4"></polygon>
-        <line x1="19" y1="5" x2="19" y2="19"></line>
-      </svg>
-    </button>
-    <button id="replayBtn" class="control-btn icon-only" type="button" aria-label="Replay reveal animation" title="Replay animation">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button id="replayBtn" class="control-btn" type="button" aria-label="Replay reveal animation" title="Replay animation">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="1 4 1 10 7 10"></polyline>
         <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
       </svg>
+      <span>Replay</span>
     </button>
   </nav>
 
-  <!-- Subtle song toast -->
-  <div id="trackToast" class="track-toast" aria-live="polite"></div>
-
-  <!-- Opening invitation overlay (enables soft Web Audio playback on first tap/click) -->
+  <!-- Opening invitation overlay -->
   <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Open Christmas greeting">
     <div class="intro-card">
       <div class="intro-star" aria-hidden="true">✦</div>
-      <p class="intro-eyebrow">A little gift for</p>
+      <p class="intro-eyebrow">A special Christmas wish for</p>
       <h2 class="intro-name">Ioana</h2>
-      <p class="intro-hint">Turn up your volume gently for soft Christmas music</p>
+      <div class="intro-rule" aria-hidden="true"></div>
+      <p class="intro-hint">Tap below to unwrap a cozy winter night</p>
       <button id="openGiftBtn" class="open-btn" type="button">
         <span>Open Card</span>
         <span class="btn-star" aria-hidden="true">✧</span>
